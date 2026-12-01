@@ -1,0 +1,7 @@
+.idea/
+*.o
+input.txt
+input_test.txt
+# keep each day's bin/ folder in git (odin does not create it), ignore the binaries
+**/bin/*
+!**/bin/.gitkeep
