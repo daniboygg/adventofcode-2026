@@ -1,10 +1,21 @@
 package main
 
 import "core:fmt"
+import "core:mem"
 import "core:os"
 import "core:strings"
 
 main :: proc() {
+	track: mem.Tracking_Allocator
+	mem.tracking_allocator_init(&track, context.allocator)
+	context.allocator = mem.tracking_allocator(&track)
+	defer {
+		for _, entry in track.allocation_map {
+			fmt.eprintf("%v leaked %v bytes\n", entry.location, entry.size)
+		}
+		mem.tracking_allocator_destroy(&track)
+	}
+
 	data, err := os.read_entire_file("input.txt", context.allocator)
 	if err != nil {
 		fmt.eprintln("Cannot read input.txt:", err)
