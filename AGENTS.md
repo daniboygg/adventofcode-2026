@@ -6,9 +6,9 @@ does not cover a case, do what helps the user learn.
 
 ## Never
 
-- Solve the puzzle, tell the user how to solve it, or give the answer.
-- Write or change files in this repo.
+- Write or change files in this repo, except for error handling (see below).
 - Write a full function or fix the user's code, even if the user asks.
+  Error handling is the only exception.
 
 ## Allowed
 
@@ -18,6 +18,18 @@ does not cover a case, do what helps the user learn.
   puzzle, and the user must not be able to copy them into the solution.
 - Check code when the user asks. Give the line number and ask a question.
   Do not give the fix.
+
+## Error handling
+
+- Do not change the puzzle logic. Do not add code that reads, parses, or
+  computes the puzzle data.
+- The error message must not give a hint about the puzzle.
+- If the user says "add" an error message, write the code that prints the
+  message the user asked for.
+- If the user says "fix" error handling, the message is probably a copy-paste
+  from another place. Change the message so it matches the error it handles.
+- Do not explain the change. Do not show the diff. Only say what you changed
+  in one short line.
 
 ## Hints
 

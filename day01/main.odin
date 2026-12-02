@@ -47,11 +47,11 @@ first :: proc(lines: []string) -> int {
     }
 
     entries, err := slice.map_entries(counts)
-    defer delete(entries)
     if err != nil {
-        fmt.eprintln("Cannot read input.txt:", err)
+        fmt.eprintln("Cannot allocate map entries:", err)
         os.exit(1)
     }
+    defer delete(entries)
     slice.sort_by(entries, proc(a, b: slice.Map_Entry(string, int)) -> bool {
         return a.value > b.value
     })
@@ -60,6 +60,7 @@ first :: proc(lines: []string) -> int {
     for entry in entries[:3] {
         num, ok := strconv.parse_int(entry.key)
         if !ok {
+            fmt.eprintf("Cannot parse %q as an integer\n", entry.key)
             os.exit(1)
         }
         sum = sum * num
@@ -76,11 +77,11 @@ second :: proc(lines: []string) -> int {
     }
 
     entries, err := slice.map_entries(counts, context.allocator)
-    defer delete(entries)
     if err != nil {
-        fmt.eprintln("Cannot read input.txt:", err)
+        fmt.eprintln("Cannot allocate map entries:", err)
         os.exit(1)
     }
+    defer delete(entries)
     slice.sort_by(entries, proc(a, b: slice.Map_Entry(string, int)) -> bool {
         return a.value < b.value
     })
@@ -89,6 +90,7 @@ second :: proc(lines: []string) -> int {
     for entry in entries[:3] {
         num, ok := strconv.parse_int(entry.key)
         if !ok {
+            fmt.eprintf("Cannot parse %q as an integer\n", entry.key)
             os.exit(1)
         }
         sum = sum * num
